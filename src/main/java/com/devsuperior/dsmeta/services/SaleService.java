@@ -3,6 +3,7 @@ package com.devsuperior.dsmeta.services;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,6 +13,7 @@ import org.springframework.stereotype.Service;
 
 import com.devsuperior.dsmeta.dto.SaleMinDTO;
 import com.devsuperior.dsmeta.dto.SaleReportDTO;
+import com.devsuperior.dsmeta.dto.SaleSummaryDTO;
 import com.devsuperior.dsmeta.entities.Sale;
 import com.devsuperior.dsmeta.repositories.SaleRepository;
 
@@ -32,6 +34,12 @@ public class SaleService {
 		LocalDate min = parseMinDate(minDate, max);
 		Page<Sale> result = repository.searchReport(min, max, name, pageable);
 		return result.map(x -> new SaleReportDTO(x));
+	}
+
+	public List<SaleSummaryDTO> getSummary(String minDate, String maxDate) {
+		LocalDate max = parseMaxDate(maxDate);
+		LocalDate min = parseMinDate(minDate, max);
+		return repository.searchSummary(min, max);
 	}
 
 	private LocalDate parseMaxDate(String maxDate) {
